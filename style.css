@@ -353,7 +353,7 @@ body.countdown-stage-open{overflow:hidden}
 .music-panel select{width:100%;font:inherit;color:#ffe0a5;background:#4b1420;border:1px solid #ac7542;padding:5px;border-radius:5px}
 .music-panel .music-level{padding:0;justify-content:space-between}
 
-#artist-music-open{justify-content:center;font-size:.71rem;padding:7px 8px}
+.artist-music-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 #artist-music{width:min(92vw,465px);max-height:92dvh;padding:0;border:1px solid #bd844b;border-radius:15px;background:#350a12;color:#ffe1a3;box-shadow:0 20px 85px #110005}
 #artist-music::backdrop{background:#180008de}
 .artist-music-content{position:relative;display:grid;gap:10px;padding:20px}

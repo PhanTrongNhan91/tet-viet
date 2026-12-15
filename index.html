@@ -63,12 +63,14 @@
 <div class="music-panel">
 <label for="music-song">Bản nhạc</label>
 <select id="music-song">
+<optgroup label="Nhạc nền không lời" id="music-background">
 <option value="mai-vang-don-xuan">Mai vàng đón xuân</option>
 <option value="hoa-dao-dau-ngo">Hoa đào đầu ngõ</option>
 <option value="hoi-xuan-ron-rang">Hội xuân rộn ràng</option>
+</optgroup>
+<optgroup label="Nhạc xuân 2027 · Apple Music" id="music-catalog"></optgroup>
 </select>
 <label class="music-level" for="music-volume"><span>Âm lượng nhạc</span><input id="music-volume" type="range" min="0" max="100" value="35"></label>
-<button id="artist-music-open" class="outline-button" type="button">Nhạc xuân 2027</button>
 </div>
 </details>
 <p class="music-status" id="music-status" role="status" hidden></p>
@@ -246,7 +248,7 @@
 </dialog>
 <dialog id="artist-music" aria-labelledby="artist-music-title">
 <div class="artist-music-content">
-<button class="card-close" id="artist-music-close" type="button" aria-label="Đóng nhạc xuân Trúc Nhân">×</button>
+<button class="card-close" id="artist-music-close" type="button" aria-label="Đóng nhạc xuân 2027">×</button>
 <h2 id="artist-music-title">Nhạc xuân 2027</h2>
 <label for="artist-music-song">Chọn bài hát</label>
 <select id="artist-music-song">
@@ -256,7 +258,7 @@
 <option value="1196167595?i=1196167663">Đi Để Trở Về · SOOBIN</option>
 </select>
 <iframe id="artist-music-player" title="Trình phát Apple Music" allow="autoplay; encrypted-media" height="175"></iframe>
-<a id="artist-music-link" target="_blank" rel="noopener noreferrer">Mở trên Apple Music</a>
+<div class="artist-music-actions"><a id="artist-music-link" target="_blank" rel="noopener noreferrer">Mở trên Apple Music</a><button type="button" id="artist-music-stop" class="outline-button">Tắt nhạc Tết</button></div>
 <p>Trình phát có thể phát bản nghe thử. Nghe đầy đủ tùy tài khoản Apple Music.</p>
 </div>
 </dialog>

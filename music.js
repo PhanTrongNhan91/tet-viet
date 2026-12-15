@@ -6,6 +6,19 @@ const musicSong = document.getElementById('music-song');
 const musicStatus = document.getElementById('music-status');
 let autoPlay = true;
 let playRequest = 0;
+const backgroundSongs = [...document.getElementById('music-background').children];
+const artistDialog = document.getElementById('artist-music');
+const artistSong = document.getElementById('artist-music-song');
+const artistPlayer = document.getElementById('artist-music-player');
+const artistLink = document.getElementById('artist-music-link');
+const catalogGroup = document.getElementById('music-catalog');
+const catalogOptions = [...artistSong.options].map(option => option.cloneNode(true));
+catalogGroup.append(...catalogOptions);
+let catalogRequest;
+
+function selectedCatalogIndex() {
+  return catalogOptions.indexOf(musicSong.selectedOptions[0]);
+}
 
 try {
   const storedVolume = localStorage.getItem('tet-music-volume');
@@ -32,7 +45,7 @@ function setMusicVolume() {
 setMusicVolume();
 
 function updateMusicButton() {
-  const playing = !tetMusic.paused && !tetMusic.ended;
+  const playing = artistDialog.open || (!tetMusic.paused && !tetMusic.ended);
   musicToggle.setAttribute('aria-pressed', String(playing));
   musicLabel.textContent = playing ? 'Tắt nhạc Tết' : 'Bật nhạc Tết';
 }
@@ -69,6 +82,18 @@ musicVolume.addEventListener('input', () => {
 });
 
 musicToggle.addEventListener('click', () => {
+  const catalogIndex = selectedCatalogIndex();
+  if (catalogIndex >= 0) {
+    playRequest++;
+    tetMusic.pause();
+    showMusicMessage('');
+    artistSong.selectedIndex = catalogIndex;
+    artistDialog.showModal();
+    loadArtistSong();
+    updateMusicButton();
+    refreshMusicCatalog();
+    return;
+  }
   if (!tetMusic.paused && !tetMusic.ended) {
     playRequest++;
     tetMusic.pause();
@@ -81,11 +106,20 @@ musicToggle.addEventListener('click', () => {
 });
 
 musicSong.addEventListener('change', () => {
+  if (selectedCatalogIndex() >= 0) {
+    playRequest++;
+    tetMusic.pause();
+    showMusicMessage('Bấm Bật nhạc Tết để mở bài đã chọn.');
+    updateMusicButton();
+    return;
+  }
   loadSelectedSong(!tetMusic.paused && !tetMusic.ended);
 });
 
 tetMusic.addEventListener('ended', () => {
-  musicSong.selectedIndex = (musicSong.selectedIndex + 1) % musicSong.options.length;
+  if (selectedCatalogIndex() >= 0) return;
+  const position = backgroundSongs.findIndex(option => option.selected);
+  musicSong.value = backgroundSongs[(position + 1) % backgroundSongs.length].value;
   loadSelectedSong(true);
 });
 tetMusic.addEventListener('play', updateMusicButton);
@@ -94,15 +128,6 @@ tetMusic.addEventListener('error', () => {
   updateMusicButton();
   showMusicMessage('Chưa tải được bản nhạc. Hãy thử chọn bài khác.');
 });
-
-if (autoPlay) playTetMusic();
-
-const artistDialog = document.getElementById('artist-music');
-const artistSong = document.getElementById('artist-music-song');
-const artistPlayer = document.getElementById('artist-music-player');
-const artistLink = document.getElementById('artist-music-link');
-let resumeBackgroundMusic = false;
-let catalogRequest;
 
 function refreshMusicCatalog() {
   if (catalogRequest) return catalogRequest;
@@ -123,6 +148,8 @@ function refreshMusicCatalog() {
             !Number.isSafeInteger(track.collectionId)) return;
         option.textContent = `${track.trackName} · ${track.artistName}`;
         option.value = `${track.collectionId}?i=${ids[index]}`;
+        catalogOptions[index].textContent = option.textContent;
+        catalogOptions[index].value = option.value;
       });
     })
     .catch(() => {
@@ -138,19 +165,15 @@ function loadArtistSong() {
   artistLink.href = `https://music.apple.com/vn/album/${album}`;
 }
 
-document.getElementById('artist-music-open').addEventListener('click', () => {
-  resumeBackgroundMusic = !tetMusic.paused && !tetMusic.ended;
-  playRequest++;
-  tetMusic.pause();
-  artistDialog.showModal();
+artistSong.addEventListener('change', () => {
+  catalogOptions[artistSong.selectedIndex].selected = true;
   loadArtistSong();
-  refreshMusicCatalog();
 });
-
-artistSong.addEventListener('change', loadArtistSong);
 document.getElementById('artist-music-close').addEventListener('click', () => artistDialog.close());
+document.getElementById('artist-music-stop').addEventListener('click', () => artistDialog.close());
 artistDialog.addEventListener('close', () => {
   artistPlayer.removeAttribute('src');
-  if (resumeBackgroundMusic) playTetMusic();
-  resumeBackgroundMusic = false;
+  updateMusicButton();
 });
+
+if (autoPlay) playTetMusic();
