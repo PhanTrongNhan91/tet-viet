@@ -13,6 +13,7 @@
 <script src="greeting-card.js" defer></script>
 <script src="celebrations.js" defer></script>
 <script src="script.js" defer></script>
+<script src="music.js" defer></script>
 </head>
 <body>
 <header class="top">
@@ -54,6 +55,12 @@
 <button class="outline-button" id="effects-toggle" type="button" aria-pressed="false">Tạm dừng hiệu ứng</button>
 <button class="outline-button" id="fullscreen-open" type="button">Toàn màn hình</button>
 </div>
+</div>
+<div class="tet-music">
+<button class="outline-button" id="music-toggle" type="button" aria-pressed="false"><span aria-hidden="true">♫</span> <span id="music-label">Bật nhạc Tết</span></button>
+<label class="music-level" for="music-volume"><span>Âm lượng nhạc</span><input id="music-volume" type="range" min="0" max="100" value="35"></label>
+<p class="music-status" id="music-status" role="status" hidden></p>
+<audio id="music-track" src="assets/mai-vang-don-xuan.mp3" preload="none" loop></audio>
 </div>
 <button class="outline-button fullscreen-exit" id="fullscreen-exit" type="button" hidden>Thoát toàn màn hình</button>
 </section>

@@ -337,3 +337,11 @@ body.countdown-stage-open{overflow:hidden}
 @media(max-width:740px){#hoa-mai-petals i:nth-child(even){display:none}.lantern{opacity:.88}}
 @media(prefers-reduced-motion:reduce){#hoa-mai-petals,#lucky-sparks{display:none}}
 .effects-paused #hoa-mai-petals,.effects-paused #lucky-sparks{display:none}
+
+.tet-music{position:absolute;top:12px;right:clamp(9px,2vw,30px);z-index:3;display:grid;justify-items:end;gap:5px}
+.tet-music #music-toggle{padding:7px 11px;background:#330a11ed;font-size:.75rem}
+.tet-music #music-toggle[aria-pressed=true]{background:#6b241d;border-color:#f2c477}
+.music-level{display:flex;align-items:center;gap:6px;border-radius:99px;background:#310910ed;padding:4px 8px;color:#ffe0a5;font-size:.68rem}
+.music-level input{width:clamp(48px,7vw,84px);accent-color:#f5c777}
+.music-status{max-width:160px;margin:0;padding:5px 8px;border-radius:6px;background:#310910;color:#ffe5b6;text-align:right;font-size:.7rem}
+.hero.countdown-stage .tet-music{display:none}
