@@ -2,21 +2,37 @@ const tetMusic = document.getElementById('music-track');
 const musicToggle = document.getElementById('music-toggle');
 const musicLabel = document.getElementById('music-label');
 const musicVolume = document.getElementById('music-volume');
+const musicSong = document.getElementById('music-song');
 const musicStatus = document.getElementById('music-status');
+let autoPlay = true;
+let playRequest = 0;
 
 try {
   const storedVolume = localStorage.getItem('tet-music-volume');
   if (storedVolume !== null && /^\d{1,3}$/.test(storedVolume) && Number(storedVolume) <= 100) {
     musicVolume.value = storedVolume;
   }
+  autoPlay = localStorage.getItem('tet-music-autoplay') !== 'off';
 } catch {
-  // Use the default volume when browser storage is unavailable.
+  // Use the default preferences when browser storage is unavailable.
 }
-tetMusic.volume = Number(musicVolume.value) / 100;
-tetMusic.muted = musicVolume.value === '0';
+
+function saveMusicPreference(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // The setting still applies for this visit.
+  }
+}
+
+function setMusicVolume() {
+  tetMusic.volume = Number(musicVolume.value) / 100;
+  tetMusic.muted = musicVolume.value === '0';
+}
+setMusicVolume();
 
 function updateMusicButton() {
-  const playing = !tetMusic.paused;
+  const playing = !tetMusic.paused && !tetMusic.ended;
   musicToggle.setAttribute('aria-pressed', String(playing));
   musicLabel.textContent = playing ? 'Tắt nhạc Tết' : 'Bật nhạc Tết';
 }
@@ -26,32 +42,57 @@ function showMusicMessage(message) {
   musicStatus.hidden = !message;
 }
 
-musicVolume.addEventListener('input', () => {
-  tetMusic.volume = Number(musicVolume.value) / 100;
-  tetMusic.muted = musicVolume.value === '0';
-  try {
-    localStorage.setItem('tet-music-volume', musicVolume.value);
-  } catch {
-    // The current volume still applies for this visit.
-  }
-});
-
-musicToggle.addEventListener('click', async () => {
+async function playTetMusic() {
+  const request = ++playRequest;
   showMusicMessage('');
-  if (!tetMusic.paused) {
-    tetMusic.pause();
-    return;
-  }
   try {
     await tetMusic.play();
   } catch (error) {
-    if (error.name !== 'AbortError') showMusicMessage('Chưa phát được nhạc. Bạn có thể bấm bật lại.');
+    if (request !== playRequest || error.name === 'AbortError') return;
+    showMusicMessage(error.name === 'NotAllowedError'
+      ? 'Bấm Bật nhạc Tết để phát danh sách.'
+      : 'Chưa phát được bản nhạc. Hãy thử chọn bài khác.');
     updateMusicButton();
   }
+}
+
+function loadSelectedSong(shouldPlay) {
+  playRequest++;
+  tetMusic.src = `assets/${musicSong.value}.mp3`;
+  showMusicMessage('');
+  if (shouldPlay) playTetMusic();
+}
+
+musicVolume.addEventListener('input', () => {
+  setMusicVolume();
+  saveMusicPreference('tet-music-volume', musicVolume.value);
+});
+
+musicToggle.addEventListener('click', () => {
+  if (!tetMusic.paused && !tetMusic.ended) {
+    playRequest++;
+    tetMusic.pause();
+    saveMusicPreference('tet-music-autoplay', 'off');
+    showMusicMessage('');
+  } else {
+    saveMusicPreference('tet-music-autoplay', 'on');
+    playTetMusic();
+  }
+});
+
+musicSong.addEventListener('change', () => {
+  loadSelectedSong(!tetMusic.paused && !tetMusic.ended);
+});
+
+tetMusic.addEventListener('ended', () => {
+  musicSong.selectedIndex = (musicSong.selectedIndex + 1) % musicSong.options.length;
+  loadSelectedSong(true);
 });
 tetMusic.addEventListener('play', updateMusicButton);
 tetMusic.addEventListener('pause', updateMusicButton);
 tetMusic.addEventListener('error', () => {
   updateMusicButton();
-  showMusicMessage('Chưa tải được nhạc Tết.');
+  showMusicMessage('Chưa tải được bản nhạc. Hãy thử chọn bài khác.');
 });
+
+if (autoPlay) playTetMusic();

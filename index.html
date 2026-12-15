@@ -58,9 +58,20 @@
 </div>
 <div class="tet-music">
 <button class="outline-button" id="music-toggle" type="button" aria-pressed="false"><span aria-hidden="true">♫</span> <span id="music-label">Bật nhạc Tết</span></button>
+<details class="music-playlist">
+<summary>Danh sách nhạc</summary>
+<div class="music-panel">
+<label for="music-song">Bản nhạc</label>
+<select id="music-song">
+<option value="mai-vang-don-xuan">Mai vàng đón xuân</option>
+<option value="hoa-dao-dau-ngo">Hoa đào đầu ngõ</option>
+<option value="hoi-xuan-ron-rang">Hội xuân rộn ràng</option>
+</select>
 <label class="music-level" for="music-volume"><span>Âm lượng nhạc</span><input id="music-volume" type="range" min="0" max="100" value="35"></label>
+</div>
+</details>
 <p class="music-status" id="music-status" role="status" hidden></p>
-<audio id="music-track" src="assets/mai-vang-don-xuan.mp3" preload="none" loop></audio>
+<audio id="music-track" src="assets/mai-vang-don-xuan.mp3" preload="none"></audio>
 </div>
 <button class="outline-button fullscreen-exit" id="fullscreen-exit" type="button" hidden>Thoát toàn màn hình</button>
 </section>

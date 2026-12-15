@@ -345,3 +345,10 @@ body.countdown-stage-open{overflow:hidden}
 .music-level input{width:clamp(48px,7vw,84px);accent-color:#f5c777}
 .music-status{max-width:160px;margin:0;padding:5px 8px;border-radius:6px;background:#310910;color:#ffe5b6;text-align:right;font-size:.7rem}
 .hero.countdown-stage .tet-music{display:none}
+
+.music-playlist{position:relative;max-width:150px;color:#ffe0a5}
+.music-playlist summary{width:max-content;margin-inline-start:auto;padding:5px 8px;border:1px solid #e3a46b73;border-radius:8px;background:#310910ed;cursor:pointer;font-size:.71rem}
+.music-playlist summary:focus-visible,.music-panel select:focus-visible{outline:2px solid #ffe0a5;outline-offset:2px}
+.music-panel{position:absolute;right:0;top:calc(100% + 5px);display:grid;gap:7px;width:min(190px,75vw);z-index:1;border:1px solid #d49c5d;border-radius:9px;padding:10px;background:#310910;box-shadow:0 7px 20px #190007a0;font-size:.72rem}
+.music-panel select{width:100%;font:inherit;color:#ffe0a5;background:#4b1420;border:1px solid #ac7542;padding:5px;border-radius:5px}
+.music-panel .music-level{padding:0;justify-content:space-between}
