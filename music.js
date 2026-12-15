@@ -96,3 +96,31 @@ tetMusic.addEventListener('error', () => {
 });
 
 if (autoPlay) playTetMusic();
+
+const artistDialog = document.getElementById('artist-music');
+const artistSong = document.getElementById('artist-music-song');
+const artistPlayer = document.getElementById('artist-music-player');
+const artistLink = document.getElementById('artist-music-link');
+let resumeBackgroundMusic = false;
+
+function loadArtistSong() {
+  const album = artistSong.value;
+  artistPlayer.src = `https://embed.music.apple.com/vn/album/${album}`;
+  artistLink.href = `https://music.apple.com/vn/album/${album}`;
+}
+
+document.getElementById('artist-music-open').addEventListener('click', () => {
+  resumeBackgroundMusic = !tetMusic.paused && !tetMusic.ended;
+  playRequest++;
+  tetMusic.pause();
+  artistDialog.showModal();
+  loadArtistSong();
+});
+
+artistSong.addEventListener('change', loadArtistSong);
+document.getElementById('artist-music-close').addEventListener('click', () => artistDialog.close());
+artistDialog.addEventListener('close', () => {
+  artistPlayer.removeAttribute('src');
+  if (resumeBackgroundMusic) playTetMusic();
+  resumeBackgroundMusic = false;
+});

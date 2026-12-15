@@ -68,6 +68,7 @@
 <option value="hoi-xuan-ron-rang">Hội xuân rộn ràng</option>
 </select>
 <label class="music-level" for="music-volume"><span>Âm lượng nhạc</span><input id="music-volume" type="range" min="0" max="100" value="35"></label>
+<button id="artist-music-open" class="outline-button" type="button">Nhạc xuân Trúc Nhân</button>
 </div>
 </details>
 <p class="music-status" id="music-status" role="status" hidden></p>
@@ -241,6 +242,20 @@
 </div>
 </div>
 <button class="gold-button" id="shared-card-open" type="button" aria-expanded="false" aria-controls="shared-card-back">Mở thiệp</button>
+</div>
+</dialog>
+<dialog id="artist-music" aria-labelledby="artist-music-title">
+<div class="artist-music-content">
+<button class="card-close" id="artist-music-close" type="button" aria-label="Đóng nhạc xuân Trúc Nhân">×</button>
+<h2 id="artist-music-title">Nhạc xuân Trúc Nhân</h2>
+<label for="artist-music-song">Chọn bài hát</label>
+<select id="artist-music-song">
+<option value="1867106469?i=1867106472">Vạn Sự Như Ý · Trúc Nhân</option>
+<option value="1871109927?i=1871110087">Tết Tấn Tới · Trúc Nhân &amp; DTAP</option>
+</select>
+<iframe id="artist-music-player" title="Trình phát Apple Music" allow="autoplay; encrypted-media" height="175"></iframe>
+<a id="artist-music-link" target="_blank" rel="noopener noreferrer">Mở trên Apple Music</a>
+<p>Trình phát có thể phát bản nghe thử. Nghe đầy đủ tùy tài khoản Apple Music.</p>
 </div>
 </dialog>
 </body>
