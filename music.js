@@ -102,6 +102,35 @@ const artistSong = document.getElementById('artist-music-song');
 const artistPlayer = document.getElementById('artist-music-player');
 const artistLink = document.getElementById('artist-music-link');
 let resumeBackgroundMusic = false;
+let catalogRequest;
+
+function refreshMusicCatalog() {
+  if (catalogRequest) return catalogRequest;
+  const options = [...artistSong.options];
+  const ids = options.map(option => Number(option.value.split('?i=')[1]));
+  const lookup = new URL('https://itunes.apple.com/lookup');
+  lookup.search = new URLSearchParams({ id: ids.join(','), country: 'vn', entity: 'song' });
+  catalogRequest = fetch(lookup, { signal: AbortSignal.timeout(5000) })
+    .then(response => {
+      if (!response.ok) throw new Error('Unable to load the music catalog');
+      return response.json();
+    })
+    .then(({ results }) => {
+      const catalog = new Map(results.map(track => [track.trackId, track]));
+      options.forEach((option, index) => {
+        const track = catalog.get(ids[index]);
+        if (typeof track?.trackName !== 'string' || typeof track.artistName !== 'string' ||
+            !Number.isSafeInteger(track.collectionId)) return;
+        option.textContent = `${track.trackName} · ${track.artistName}`;
+        option.value = `${track.collectionId}?i=${ids[index]}`;
+      });
+    })
+    .catch(() => {
+      // The verified built-in list remains usable if the catalog is unavailable.
+      catalogRequest = undefined;
+    });
+  return catalogRequest;
+}
 
 function loadArtistSong() {
   const album = artistSong.value;
@@ -115,6 +144,7 @@ document.getElementById('artist-music-open').addEventListener('click', () => {
   tetMusic.pause();
   artistDialog.showModal();
   loadArtistSong();
+  refreshMusicCatalog();
 });
 
 artistSong.addEventListener('change', loadArtistSong);
