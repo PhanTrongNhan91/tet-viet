@@ -170,7 +170,40 @@ effectsButton.addEventListener('click', () => {
   stopEffects();
 });
 
+const petals = document.getElementById('hoa-mai-petals');
+const atmosphere = petals.closest('.festival-atmosphere');
+const luckySparks = document.getElementById('lucky-sparks');
+let sparkCleanup;
+for (let index = 0; index < 12; index++) {
+  const petal = document.createElement('i');
+  const x = index < 6 ? 4 + index * 5 : 71 + (index - 6) * 5;
+  petal.style.setProperty('--x', `${x}%`);
+  petal.style.setProperty('--size', `${6 + index % 4 * 2}px`);
+  petal.style.setProperty('--drift', `${(index % 2 ? 1 : -1) * (25 + index * 5)}px`);
+  petal.style.setProperty('--fall-time', `${12 + index % 5 * 2}s`);
+  petal.style.setProperty('--fall-delay', `${-1.63 * index}s`);
+  petals.append(petal);
+}
+
+function scatterLuckySparks() {
+  if (effectsReduced() || document.hidden) return;
+  clearTimeout(sparkCleanup);
+  const pieces = Array.from({ length: 12 }, (_, index) => {
+    const spark = document.createElement('i');
+    const angle = index / 12 * 2 * Math.PI;
+    const radius = 56 + index % 3 * 24;
+    spark.style.setProperty('--spark-x', `${Math.cos(angle) * radius}px`);
+    spark.style.setProperty('--spark-y', `${Math.sin(angle) * radius}px`);
+    spark.style.setProperty('--spark-delay', `${index % 3 * 45}ms`);
+    return spark;
+  });
+  luckySparks.replaceChildren(...pieces);
+  sparkCleanup = setTimeout(() => luckySparks.replaceChildren(), 950);
+}
+
 function stopEffects() {
+  clearTimeout(sparkCleanup);
+  luckySparks.replaceChildren();
   pendingBursts.forEach(clearTimeout);
   if (frame) cancelAnimationFrame(frame);
   frame = lastTime = 0;
@@ -200,6 +233,7 @@ animateEffect(document.getElementById('hero-title'), { distance: 14, duration: 6
 if (ctx) {
   const visibility = new IntersectionObserver(([entry]) => {
     heroVisible = entry.intersectionRatio >= .25;
+    atmosphere.classList.toggle('in-view', entry.isIntersecting);
     if (heroVisible) playAutomaticFireworks();
   }, { threshold: .25 });
   visibility.observe(canvas);
@@ -395,7 +429,8 @@ openEnvelope.addEventListener('click', () => {
   lastWish = remainingWishes.splice(index, 1)[0];
   wish.textContent = lastWish;
   envelope.classList.add('open');
-  animateEffect(wish, { distance: 10, duration: 420, opacity: .45 });
+  scatterLuckySparks();
+  animateEffect(wish, { distance: 10, duration: 520, opacity: .45 });
   openEnvelope.textContent = 'Mở lì xì khác';
   copyWish.hidden = false;
   copyStatus.textContent = '';
