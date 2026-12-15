@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#31070e">
+<meta name="description" content="Đếm ngược đến Tết Dương lịch và Tết Nguyên Đán, khám phá linh vật và âm thanh của 12 con giáp Việt Nam.">
+<title>Tết Nguyên Đán 2027 · Xuân Đinh Mùi</title>
+<link rel="stylesheet" href="style.css">
+<script src="calendar.js" defer></script>
+<script src="zodiac.js" defer></script>
+<script src="wishes.js" defer></script>
+<script src="greeting-card.js" defer></script>
+<script src="celebrations.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="#trang-chu"><span aria-hidden="true">✿</span> TẾT VIỆT<span class="brand-year">2027</span></a>
+<nav class="nav-links" aria-label="Điều hướng"><a class="nav" href="#linh-vat">Linh vật</a><a class="nav" href="#tra-con-giap">Tra tuổi</a><a class="nav" href="#hoi-xuan">Hội xuân</a><a class="nav" href="#li-xi">Lì xì</a></nav>
+</header>
+<main>
+<section class="hero" id="trang-chu" aria-labelledby="hero-title">
+<div class="scene" aria-hidden="true"><div class="cloud-mist"></div></div>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+<div class="hero-content">
+<div class="event-picker" aria-label="Chọn mốc đếm ngược">
+<div class="event-modes" role="group" aria-label="Loại Tết">
+<button type="button" data-holiday="lunar" aria-pressed="true">Tết Âm lịch</button>
+<button type="button" data-holiday="solar" aria-pressed="false">Tết Dương lịch</button>
+</div>
+<label for="event-year">Năm <select id="event-year"><option value="2027">2027</option></select></label>
+</div>
+
+<p class="eyebrow"><span aria-hidden="true">✦</span> <span id="event-kicker">MỪNG XUÂN ĐINH MÙI</span> <span aria-hidden="true">✦</span></p>
+<h1 id="hero-title"><span id="event-title">Tết Nguyên Đán</span> <strong id="event-number">2027</strong></h1>
+<p class="date" id="event-date">Mùng 1 Tết · 06 tháng 02 năm 2027</p>
+<div class="divider" aria-hidden="true">❖</div>
+<div class="countdown" id="countdown" role="timer" aria-label="Thời gian còn lại đến Tết">
+<div><strong id="days">–</strong><span>NGÀY</span></div>
+<div><strong id="hours">–</strong><span>GIỜ</span></div>
+<div><strong id="minutes">–</strong><span>PHÚT</span></div>
+<div><strong id="seconds">–</strong><span>GIÂY</span></div>
+</div>
+<p class="timezone" id="timezone">Giờ Việt Nam · UTC+7</p>
+<p id="greeting" class="greeting" role="status" hidden><strong>Chúc mừng năm mới!</strong><span>An khang thịnh vượng · Vạn sự như ý</span></p>
+<div class="hero-actions">
+<button class="gold-button" id="launch" type="button"><span aria-hidden="true">✧</span> Bắn pháo hoa</button>
+<button class="outline-button" id="effects-toggle" type="button" aria-pressed="false">Tạm dừng hiệu ứng</button>
+<button class="outline-button" id="fullscreen-open" type="button">Toàn màn hình</button>
+</div>
+</div>
+<button class="outline-button fullscreen-exit" id="fullscreen-exit" type="button" hidden>Thoát toàn màn hình</button>
+</section>
+<nav class="quick-links" aria-label="Lối tắt trên trang">
+<a href="#lich-don-tet">Lịch Tết <span aria-hidden="true">↘</span></a>
+<a href="#linh-vat">Con giáp <span aria-hidden="true">↘</span></a>
+<a href="#li-xi">Lì xì <span aria-hidden="true">↘</span></a>
+<a href="#thiep-tet">Thiệp Tết <span aria-hidden="true">↘</span></a>
+</nav>
+<section class="holiday-calendar" id="lich-don-tet" aria-labelledby="calendar-title">
+<div>
+<p class="eyebrow">LỊCH VIỆT NAM · UTC+7</p>
+<h2 id="calendar-title">Lịch đón Tết</h2>
+<p id="calendar-event" class="card-event"></p>
+<p class="calendar-help">Mở tệp .ics trong ứng dụng lịch để lưu mốc và lời nhắc.</p>
+<button class="outline-button" id="calendar-all" type="button">Thêm tất cả vào lịch</button>
+</div>
+<ul id="calendar-milestones"></ul>
+</section>
+<section class="zodiac" id="linh-vat" aria-labelledby="zodiac-title">
+<div class="zodiac-copy">
+<p class="eyebrow"><span aria-hidden="true">✦</span> <span id="zodiac-year">LINH VẬT NĂM 2027</span></p>
+<h2 id="zodiac-title">Dê đón xuân<br> Đinh Mùi</h2>
+<p id="zodiac-description">Trong 12 con giáp Việt Nam, chi Mùi ứng với con dê.</p>
+<p id="zodiac-calendar-note" class="zodiac-note" hidden></p>
+<button id="zodiac-play" class="outline-button" type="button">▶ Nghe tiếng dê</button>
+<p id="zodiac-audio-status" class="copy-status" role="status"></p>
+</div>
+<div class="zodiac-frame">
+<img id="zodiac-image" src="assets/goat.webp" alt="Chú dê vàng có sừng cong, đeo vòng gấm đỏ, đứng giữa hoa mai và mây cuộn" width="960" height="960" loading="lazy" decoding="async">
+</div>
+</section>
+<section class="birth-zodiac" id="tra-con-giap" aria-labelledby="birth-title">
+<div>
+<p class="eyebrow">✦ &nbsp; 12 CON GIÁP VIỆT NAM</p>
+<h2 id="birth-title">Tra con giáp theo ngày sinh</h2>
+<p class="birth-intro">Nhập ngày sinh dương lịch. Nếu bạn sinh trước mùng 1 Tết Âm lịch, con giáp của bạn thuộc năm âm lịch trước.</p>
+<form id="birth-form">
+<label for="birth-date">Ngày sinh dương lịch</label>
+<div class="birth-controls">
+<input id="birth-date" name="birth-date" type="date" min="1900-01-01" max="2100-12-31" required>
+<button class="gold-button" type="submit">Tra con giáp</button>
+</div>
+</form>
+</div>
+<div class="birth-result" id="birth-result" hidden>
+<img id="birth-image" alt="" width="392" height="392" decoding="async">
+<div class="birth-result-copy">
+<div aria-live="polite" aria-atomic="true">
+<h3 id="birth-result-title" tabindex="-1"></h3>
+<p id="birth-explanation"></p>
+</div>
+<button class="outline-button" id="birth-play" type="button"></button>
+<p class="copy-status" id="birth-audio-status" role="status"></p>
+</div>
+</div>
+</section>
+<section class="festival" id="hoi-xuan" aria-labelledby="festival-title">
+<div class="festival-content">
+<p class="eyebrow"><span aria-hidden="true">✦</span> HỘI XUÂN</p>
+<h2 id="festival-title">Lân múa đón xuân</h2>
+<p class="festival-text">Tiếng trống rộn ràng, lân nhún nhảy theo nhịp, Ông Địa phe phẩy quạt. Cùng đón năm mới với lời chúc bình an và may mắn.</p>
+<div class="festival-controls"><button id="dance" class="outline-button" type="button"><span aria-hidden="true">▷</span> Bắt đầu múa lân</button><button id="drum" class="outline-button drum-button" type="button" aria-pressed="false">Tiếng trống</button></div>
+</div>
+<div class="stage" id="stage">
+<img src="assets/lion.webp" alt="Lân đỏ vàng cùng Ông Địa cầm quạt trong ngày Tết">
+<div class="performers" aria-hidden="true"><div class="lion-dancer"><i></i><i></i></div><div class="earth-dancer"><i></i></div></div>
+<div class="confetti" aria-hidden="true"></div>
+</div>
+</section>
+<section class="lucky" id="li-xi" aria-labelledby="lucky-title">
+<div class="lucky-envelope" id="envelope" aria-hidden="true">
+<div class="envelope-card">✿</div><div class="envelope-front"></div><div class="envelope-flap"></div><div class="envelope-seal">✿</div>
+</div>
+<div class="lucky-content">
+<p class="eyebrow"><span aria-hidden="true">✦</span> LỘC ĐẦU NĂM</p>
+<h2 id="lucky-title">Mở lì xì đón lộc</h2>
+<a class="card-jump" href="#thiep-tet">Tạo thiệp từ lời chúc <span aria-hidden="true">↓</span></a>
+<div class="wish-filter">
+<label for="wish-group">Chọn lời chúc</label>
+<select id="wish-group">
+<option value="all">Tất cả · 120 lời chúc</option>
+<option value="family">Gia đình</option>
+<option value="friends">Bạn bè</option>
+<option value="love">Người thương</option>
+<option value="work">Công việc và đối tác</option>
+<option value="teachers">Thầy cô</option>
+<option value="children">Thiếu nhi</option>
+<option value="short">Ngắn gọn</option>
+<option value="fun">Vui nhộn</option>
+</select>
+</div>
+<p class="wish" id="wish" aria-live="polite">Mở phong bao để nhận một lời chúc đầu năm.</p>
+<div class="festival-controls">
+<button class="gold-button" id="open-envelope" type="button">Mở lì xì <span aria-hidden="true">✧</span></button>
+<button class="outline-button" id="copy-wish" type="button" hidden>Sao chép lời chúc</button>
+</div>
+<p class="copy-status" id="copy-status" role="status"></p>
+</div>
+<details class="wish-library">
+<summary id="wish-library-label">Xem tất cả 120 lời chúc</summary>
+<div class="wish-search">
+<label for="wish-search">Tìm lời chúc</label>
+<input id="wish-search" type="search" placeholder="Ví dụ: bình an, sức khỏe…">
+<p id="wish-search-count" role="status"></p>
+</div>
+<ul id="wish-list"></ul>
+<p id="library-status" class="copy-status" role="status"></p>
+</details>
+</section>
+<section class="greeting-card" id="thiep-tet" aria-labelledby="card-title">
+<div class="card-heading">
+<p class="eyebrow"><span aria-hidden="true">✦</span> GỬI LỜI CHÚC</p>
+<h2 id="card-title">Tạo thiệp Tết</h2>
+<p class="card-event" id="card-event"></p>
+</div>
+<form id="card-form">
+<div class="card-settings">
+<div class="card-names">
+<label>Người nhận <input id="card-recipient" maxlength="48" placeholder="Ví dụ: Ông bà"></label>
+<label>Người gửi <input id="card-sender" maxlength="48" placeholder="Ví dụ: Gia đình An"></label>
+</div>
+<label for="card-wish">Lời chúc trên thiệp</label>
+<select id="card-wish"></select>
+<details class="card-note-details">
+<summary>Thêm lời nhắn ở mặt sau</summary>
+<label class="visually-hidden" for="card-note">Lời nhắn ở mặt sau</label>
+<textarea id="card-note" rows="3" maxlength="300" placeholder="Viết vài lời riêng cho người nhận"></textarea>
+</details>
+</div>
+<figure class="card-preview">
+<canvas id="card-canvas" width="1080" height="1350" role="img" aria-label="Xem trước thiệp Tết"></canvas>
+<figcaption>Xem trước · PNG 1080 × 1350</figcaption>
+</figure>
+<div class="card-output">
+<div class="share-card-actions">
+<button class="gold-button" id="card-download" type="submit" disabled>Tải thiệp PNG</button>
+<button class="outline-button" id="card-share" type="button">Sao chép liên kết</button>
+</div>
+<div id="card-link-tools" class="card-link-tools" hidden>
+<label for="card-link">Liên kết thiệp lật</label>
+<input id="card-link" type="url" readonly>
+<a id="card-link-preview" target="_blank" rel="noopener">Mở thử thiệp ↗</a>
+<p>Ai có liên kết và quyền vào trang đều có thể đọc nội dung thiệp.</p>
+</div>
+<p class="copy-status" id="card-status" role="status"></p>
+</div>
+</form>
+</section>
+</main>
+<footer><span aria-hidden="true">✿</span> Chúc mừng năm mới · <span id="footer-year">Xuân Đinh Mùi 2027</span></footer>
+<dialog id="shared-card" aria-labelledby="shared-card-title">
+<div class="received-card">
+<button class="card-close" id="shared-card-close" type="button" aria-label="Đóng thiệp">×</button>
+<h2 id="shared-card-title"></h2>
+<div class="card-flip" id="shared-card-flip">
+<div class="card-face card-front" id="shared-card-front">
+<canvas id="shared-card-cover" width="1080" height="1350" aria-hidden="true"></canvas>
+</div>
+<div class="card-face card-back" id="shared-card-back" aria-hidden="true">
+<p class="eyebrow">LỜI CHÚC ĐẦU NĂM</p>
+<h3 id="shared-card-to"></h3>
+<p id="shared-card-wish"></p>
+<p id="shared-card-note"></p>
+<p id="shared-card-from"></p>
+</div>
+</div>
+<button class="gold-button" id="shared-card-open" type="button" aria-expanded="false" aria-controls="shared-card-back">Mở thiệp</button>
+</div>
+</dialog>
+</body>
+</html>
