@@ -363,3 +363,11 @@ body.countdown-stage-open{overflow:hidden}
 .artist-music-content iframe{width:100%;border:0;border-radius:9px;background:#f9f1e5}
 .artist-music-content a{justify-self:start;text-decoration:underline;text-underline-offset:3px}
 .artist-music-content p{margin:0;color:#efc99c;line-height:1.5}
+
+#artist-music{position:fixed;inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto;margin:0;z-index:18;width:min(calc(100% - 24px),390px);max-height:calc(100dvh - 24px);overflow:auto}
+#artist-music .artist-music-content{padding:14px;gap:8px}
+#artist-music-title{margin-bottom:0}
+#artist-music-minimize{justify-self:start;padding:5px 10px;font-size:.73rem}
+#artist-music-body{display:grid;gap:8px}
+#artist-music.music-minimized{width:min(calc(100% - 24px),245px);overflow:hidden}
+#artist-music.music-minimized #artist-music-body{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}

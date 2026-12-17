@@ -10,6 +10,8 @@ const artistDialog = document.getElementById('artist-music');
 const artistSong = document.getElementById('artist-music-song');
 const artistPlayer = document.getElementById('artist-music-player');
 const artistLink = document.getElementById('artist-music-link');
+const artistBody = document.getElementById('artist-music-body');
+const artistMinimize = document.getElementById('artist-music-minimize');
 const catalogGroup = document.getElementById('music-catalog');
 const catalogOptions = [...artistSong.options].map(option => option.cloneNode(true));
 catalogGroup.append(...catalogOptions);
@@ -82,13 +84,18 @@ musicVolume.addEventListener('input', () => {
 });
 
 musicToggle.addEventListener('click', () => {
+  if (artistDialog.open) {
+    artistDialog.close();
+    return;
+  }
   const catalogIndex = selectedCatalogIndex();
   if (catalogIndex >= 0) {
     playRequest++;
     tetMusic.pause();
     showMusicMessage('');
     artistSong.selectedIndex = catalogIndex;
-    artistDialog.showModal();
+    setArtistMinimized(false);
+    artistDialog.show();
     loadArtistSong();
     updateMusicButton();
     refreshMusicCatalog();
@@ -104,7 +111,16 @@ musicToggle.addEventListener('click', () => {
 });
 
 musicSong.addEventListener('change', () => {
-  if (selectedCatalogIndex() >= 0) {
+  const catalogIndex = selectedCatalogIndex();
+  if (artistDialog.open) {
+    if (catalogIndex >= 0) {
+      artistSong.selectedIndex = catalogIndex;
+      loadArtistSong();
+      return;
+    }
+    artistDialog.close();
+  }
+  if (catalogIndex >= 0) {
     playRequest++;
     tetMusic.pause();
     showMusicMessage('Bấm Bật nhạc Tết để mở bài đã chọn.');
@@ -162,6 +178,17 @@ function loadArtistSong() {
   artistPlayer.src = `https://embed.music.apple.com/vn/album/${album}`;
   artistLink.href = `https://music.apple.com/vn/album/${album}`;
 }
+
+function setArtistMinimized(minimized) {
+  artistDialog.classList.toggle('music-minimized', minimized);
+  artistBody.inert = minimized;
+  artistMinimize.setAttribute('aria-expanded', String(!minimized));
+  artistMinimize.textContent = minimized ? 'Mở trình phát' : 'Thu gọn';
+}
+
+artistMinimize.addEventListener('click', () => {
+  setArtistMinimized(!artistBody.inert);
+});
 
 artistSong.addEventListener('change', () => {
   catalogOptions[artistSong.selectedIndex].selected = true;
