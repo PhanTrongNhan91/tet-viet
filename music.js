@@ -10,6 +10,7 @@ const artistDialog = document.getElementById('artist-music');
 const artistSong = document.getElementById('artist-music-song');
 const artistPlayer = document.getElementById('artist-music-player');
 const artistLink = document.getElementById('artist-music-link');
+const artistNctLink = document.getElementById('artist-nct-link');
 const artistBody = document.getElementById('artist-music-body');
 const artistMinimize = document.getElementById('artist-music-minimize');
 const catalogGroup = document.getElementById('music-catalog');
@@ -175,6 +176,7 @@ function refreshMusicCatalog() {
 
 function loadArtistSong() {
   const album = artistSong.value;
+  artistNctLink.hidden = new URLSearchParams(album.split('?')[1]).get('i') !== '1867106472';
   artistPlayer.src = `https://embed.music.apple.com/vn/album/${album}`;
   artistLink.href = `https://music.apple.com/vn/album/${album}`;
 }
