@@ -4,7 +4,6 @@ const musicLabel = document.getElementById('music-label');
 const musicVolume = document.getElementById('music-volume');
 const musicSong = document.getElementById('music-song');
 const musicStatus = document.getElementById('music-status');
-let autoPlay = true;
 let playRequest = 0;
 const backgroundSongs = [...document.getElementById('music-background').children];
 const artistDialog = document.getElementById('artist-music');
@@ -14,6 +13,8 @@ const artistLink = document.getElementById('artist-music-link');
 const catalogGroup = document.getElementById('music-catalog');
 const catalogOptions = [...artistSong.options].map(option => option.cloneNode(true));
 catalogGroup.append(...catalogOptions);
+// Open the official recording by default. The embedded player owns playback.
+musicSong.value = '1867106469?i=1867106472';
 let catalogRequest;
 
 function selectedCatalogIndex() {
@@ -25,7 +26,6 @@ try {
   if (storedVolume !== null && /^\d{1,3}$/.test(storedVolume) && Number(storedVolume) <= 100) {
     musicVolume.value = storedVolume;
   }
-  autoPlay = localStorage.getItem('tet-music-autoplay') !== 'off';
 } catch {
   // Use the default preferences when browser storage is unavailable.
 }
@@ -97,10 +97,8 @@ musicToggle.addEventListener('click', () => {
   if (!tetMusic.paused && !tetMusic.ended) {
     playRequest++;
     tetMusic.pause();
-    saveMusicPreference('tet-music-autoplay', 'off');
     showMusicMessage('');
   } else {
-    saveMusicPreference('tet-music-autoplay', 'on');
     playTetMusic();
   }
 });
@@ -175,5 +173,3 @@ artistDialog.addEventListener('close', () => {
   artistPlayer.removeAttribute('src');
   updateMusicButton();
 });
-
-if (autoPlay) playTetMusic();
